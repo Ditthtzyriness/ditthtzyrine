@@ -57,7 +57,7 @@ export function HeroMark() {
         y2="68"
         stroke="#D5D0BD"
         strokeOpacity="0.5"
-        initial={reduce ? false : { pathLength: 0, opacity: 0 }}
+        initial={(reduce ? false : { pathLength: 0, opacity: 0 }) as never}
         animate={animate as never}
         transition={transition(0.7)}
       />
