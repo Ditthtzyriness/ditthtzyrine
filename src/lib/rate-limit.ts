@@ -29,7 +29,7 @@ export function checkRateLimit(key: string): {
 // Occasional cleanup so the in-memory map does not grow without bound.
 export function pruneRateLimits(): void {
   const now = Date.now();
-  for (const [key, bucket] of buckets) {
+  for (const [key, bucket] of Array.from(buckets.entries())) {
     if (bucket.resetAt <= now) buckets.delete(key);
   }
 }
