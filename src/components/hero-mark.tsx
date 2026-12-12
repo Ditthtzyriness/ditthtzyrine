@@ -23,8 +23,8 @@ export function HeroMark() {
         height="220"
         rx="18"
         stroke="rgba(213,208,189,0.18)"
-        initial={initial}
-        animate={animate}
+        initial={initial as never}
+        animate={animate as never}
         transition={transition(0)}
       />
       <motion.rect
@@ -35,8 +35,8 @@ export function HeroMark() {
         rx="12"
         stroke="#A2A88D"
         strokeOpacity="0.85"
-        initial={initial}
-        animate={animate}
+        initial={initial as never}
+        animate={animate as never}
         transition={transition(0.2)}
       />
       <motion.rect
@@ -46,8 +46,8 @@ export function HeroMark() {
         height="124"
         rx="8"
         stroke="rgba(213,208,189,0.28)"
-        initial={initial}
-        animate={animate}
+        initial={initial as never}
+        animate={animate as never}
         transition={transition(0.4)}
       />
       <motion.line
@@ -58,7 +58,7 @@ export function HeroMark() {
         stroke="#D5D0BD"
         strokeOpacity="0.5"
         initial={reduce ? false : { pathLength: 0, opacity: 0 }}
-        animate={animate}
+        animate={animate as never}
         transition={transition(0.7)}
       />
       <motion.rect
