@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian font-sans text-ivory antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(162, 168, 141, 0.35);
+    color: #f1f0e8;
+  }
+
+  :focus-visible {
+    outline: 1px solid rgba(162, 168, 141, 0.8);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #171916;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #242820;
+    border-radius: 8px;
+    border: 2px solid #171916;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2e332b;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-12;
+  }
+  .section {
+    @apply py-20 sm:py-28 lg:py-32;
+  }
+  .label {
+    @apply font-display text-[11px] font-medium uppercase tracking-label text-olive;
+  }
+  .label-muted {
+    @apply font-display text-[11px] font-medium uppercase tracking-label text-muted;
+  }
+  .display-1 {
+    @apply font-display text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl;
+  }
+  .display-2 {
+    @apply font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl;
+  }
+  .serif-accent {
+    @apply font-serif font-medium italic;
+  }
+  .body-lg {
+    @apply text-base leading-relaxed text-beige/85 sm:text-lg sm:leading-[1.8];
+  }
+  .body {
+    @apply text-[15px] leading-relaxed text-muted sm:text-base sm:leading-[1.8];
+  }
+  .card {
+    @apply rounded-lg border bg-surface-2;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-ivory px-6 py-3 font-display text-sm font-medium text-obsidian transition-colors duration-300 hover:bg-beige;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border border-strong px-6 py-3 font-display text-sm font-medium text-ivory transition-colors duration-300 hover:border-olive hover:text-olive;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full border px-3 py-1 text-xs text-beige/80;
+  }
+  .prose-editorial {
+    @apply space-y-5 text-[15px] leading-[1.85] text-muted sm:text-base;
+  }
+  .prose-editorial strong {
+    @apply font-medium text-beige;
+  }
+}
+
+/* Subtle background composition — barely-there olive and beige light. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 560px at 88% -12%, rgba(162, 168, 141, 0.07), transparent 62%),
+    radial-gradient(900px 520px at -8% 104%, rgba(213, 208, 189, 0.045), transparent 58%);
+}
+
+/* Faint architectural grid, masked toward the edges. Used only in the hero. */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(213, 208, 189, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(213, 208, 189, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 35%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, black 35%, transparent 78%);
+}
